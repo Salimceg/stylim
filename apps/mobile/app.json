@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "STYLIM",
+    "slug": "stylim",
+    "scheme": "stylim",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stylim.app"
+    },
+    "android": {
+      "package": "com.stylim.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "name": "STYLIM — Kişisel giyinme odan",
+      "shortName": "STYLIM",
+      "themeColor": "#F5F3EF"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Kıyafetlerini ve avatar fotoğrafını dolabına eklemek için fotoğraflarını seç."
+        }
+      ],
+      "expo-secure-store",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

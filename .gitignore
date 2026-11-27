@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.expo/
+.env
+.env.local
+.env.*
+!.env.example
+coverage/
+apps/api/data/
+*.log
+.DS_Store
+
+.data/
+dist-native/

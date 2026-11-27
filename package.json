@@ -1,0 +1,57 @@
+{
+  "name": "stylim",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,mobile -c cyan,magenta \"npm run dev -w @stylim/api\" \"npm run web -w @stylim/mobile\"",
+    "mobile": "npm run start -w @stylim/mobile",
+    "web": "npm run web -w @stylim/mobile",
+    "api": "npm run dev -w @stylim/api",
+    "preflight": "npm run preflight -w @stylim/api --",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude apps/api/test/infrastructure.test.ts",
+    "test:infra": "node scripts/test-infrastructure.mjs",
+    "package:source": "node scripts/package-source.mjs",
+    "backup": "npm run backup -w @stylim/api --",
+    "build:native": "npm exec --workspace @stylim/mobile -- expo export --platform ios --platform android --output-dir dist-native",
+    "build": "npm run build -w @stylim/shared && npm run build -w @stylim/api && npm run export -w @stylim/mobile",
+    "db:generate": "npm run db:generate -w @stylim/api",
+    "db:migrate": "npm run db:migrate -w @stylim/api",
+    "predev": "npm run build -w @stylim/shared",
+    "postinstall": "node scripts/patch-dependencies.mjs && npm run db:generate && npm run build -w @stylim/shared",
+    "audit:dependencies": "npm audit --audit-level=moderate",
+    "tryon:evaluate": "npm run tryon:evaluate -w @stylim/api --"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vitest": "^4.1.11"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "concurrently": {
+      "shell-quote": "1.12.0"
+    },
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.0"
+    },
+    "query-string": {
+      "decode-uri-component": "0.5.0"
+    },
+    "xcode": {
+      "uuid": "11.1.1"
+    }
+  }
+}

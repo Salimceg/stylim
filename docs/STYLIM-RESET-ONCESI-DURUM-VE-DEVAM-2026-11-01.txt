@@ -1,0 +1,286 @@
+STYLIM — RESET ÖNCESİ PROJE DURUMU VE DEVAM NOTU
+Hazırlanma: 1 Kasım 2026
+Son geliştirme ve test kanıtları: 24 Ekim 2026
+
+ÖNEMLİ: Bu TXT proje özetidir, kod veya kişisel veri yedeği değildir.
+Bilgisayarı sıfırlamadan önce bu dosyayı ve aşağıdaki yedekleri USB diske
+veya kendi güvenli bulut alanına kopyala. Aynı bilgisayarda kalmaları yeterli değil.
+
+1. PROJE NEREDE?
+
+Mevcut proje kökü:
+/Users/salimsevindik/Documents/Codex/2026-09-27/az-x20/outputs/stylim
+
+Paylaşılabilir kaynak paketi:
+/Users/salimsevindik/Documents/Codex/2026-09-27/az-x20/outputs/STYLIM-source.zip
+
+Çalışma notları ve ara çıktılar:
+/Users/salimsevindik/Documents/Codex/2026-09-27/az-x20/work
+
+Asıl proje tarifi STYLIM.docx idi. 1 Kasım kontrolünde eski
+/Users/salimsevindik/Desktop/STYLIM.docx yolunda bulunamadı.
+Çıkarılmış metin çalışma klasöründeki stylim-brief.txt dosyasında bulunabilir.
+Bulunan kopyasını ayrıca sakla; bu rapor ayrıntılı ürün tarifinin yerine geçmez.
+
+2. ÜRÜNÜN HEDEFİ
+
+Kullanıcı kendi fotoğrafından sabit bir avatar hazırlayacak, gerçek kıyafet
+fotoğraflarını dijital dolabına ekleyecek ve üzerinde gerçekçi biçimde görecek.
+Avatarın yüzü, pozu, vücudu ve kamera açısı kombin değiştirirken sabit kalacak.
+Kıyafetler bir kez hazırlanacak; hazır parçalar arasında kaydırma, kombin
+kaydetme ve tekrar açma sırasında yeni AI üretimi veya ücret olmayacak.
+
+Mevcut teknik yaklaşım: 1024 x 1536 sabit avatar + TOP/BOTTOM/SHOES/GLASSES
+kategorilerinde bağımsız şeffaf kıyafet katmanları.
+
+3. ŞİMDİYE KADAR YAPILANLAR
+
+Uygulama ve dolap:
+- Expo / React Native / TypeScript tabanlı mobil ve web uygulaması.
+- Zustand ile istemci durumu; ortak modeller ve kurallar için shared paketi.
+- Ana ekran, profil, dolap, kayıtlı kombinler ve planlayıcı ekranları.
+- Hazır avatar ve kıyafet katmanlarıyla anlık kombin değiştirme.
+- Favoriler, kombin kaydetme/açma, karıştırma ve beğeni geri bildirimi.
+- Wishlist, lookbook, günlük kullanım geçmişi, seyahat/paketleme listesi.
+- Kurala dayalı kombin önerileri; hava durumu şu aşamada örnek/mock.
+- Gerçekçi görünümlü demo görselleri. Bunlar kullanıcının fotoğrafından
+  başarılı üretim yapıldığının kanıtı değildir.
+
+Fotoğraf ve hazırlama akışı:
+- Tekli/toplu fotoğraf seçimi, göndermeden önce inceleme ve kategori seçimi.
+- Fotoğraf boyutu/türü kontrolleri, kaynak ve sonuç karşılaştırması.
+- Hazırlama kuyruğu, iş durumları, başarısız işlerin kontrollü yeniden denemesi.
+- Kredi rezervasyonu/iadesi ve önceden hazırlanmış görseli tekrar kullanma.
+- Avatar hazır olmadan kişisel kıyafet hazırlamayı engelleme.
+- Demo şablonlarını gerçek fotoğraf sonucu gibi göstermeyi azaltan etiketler
+  ve gerçek hesap girişine yönlendirme.
+
+Sunucu ve veri:
+- NestJS API; kayıt/giriş, parola hash'leme, JWT ve oturum yenileme/iptal.
+- Kullanıcı sahipliği denetimi ve özel görsel erişimi.
+- Varsayılan yerel dosya veritabanı ve özel görsel depolama.
+- İsteğe bağlı PostgreSQL/Prisma, Redis/BullMQ, S3 bağlantı altyapısı.
+- Görselsiz JSON kayıt aktarımı ve ayrı kayıt+görsel yedekleme/kurtarma aracı.
+- Kaynak ZIP'inde .env, .data, node_modules ve özel dosyaları dışlama.
+- /wardrobe ve /profile gibi rotalarda statik önizleme 404 sorununa çözüm.
+
+AI bağlantıları:
+- OpenAI avatar ve şeffaf kıyafet katmanı hazırlama adaptörü.
+- Boyut, şeffaflık, görünürlük ve kategori sınırı kontrolleri.
+- 401/403/429/400 hatalarını daha anlaşılır ve özel veri sızdırmadan gösterme.
+- Süre ve yanıt boyutu sınırları; belirsiz ücretli isteği otomatik tekrar etmeme.
+- İsteğe bağlı kıyafet bilgisi analizi; varsayılan olarak kapalı.
+
+4. EN ÖNEMLİ GERÇEK: ANA GÖRSEL SONUÇ HENÜZ DOĞRULANMADI
+
+Başarıyla üretilip kabul edilmiş kişisel avatar + gerçek tişört sonucu yok.
+590 testin geçmesi, kıyafetin bedene gerçekçi oturduğunu kanıtlamaz.
+Önceki %90 / %65–70 tahminleri güncel tamamlanma ölçüsü olarak kullanılmıyor.
+Çalışan demo ve altyapı var; gerçek fotoğraf kalitesi ve ürün vaadi hâlâ açık.
+
+Son canlı denemelerde yaşananlar:
+- Eski OpenAI anahtarı 401 verdi; kullanıcı güncelledi.
+- Ardından kota/bakiye hataları görüldü.
+- Kullanıcı 24 Ekim'de 5 USD API bakiyesi yükledi; otomatik yükleme kapalıydı.
+  Bu tarihsel bilgidir; 1 Kasım güncel bakiyesi kontrol edilmedi.
+- gpt-image-2 isteği bu hesap/endpoint üzerinde background=transparent
+  parametresini reddetti. Tanı: HTTP 400, invalid_value, alan background.
+  Bu gözlem modelin tüm kullanım biçimlerine genellenmemeli.
+- Kullanıcı gpt-image-1.5'e geçişi ve bir denemeyi onayladı.
+- Model değiştirildi; tek deneme güvenlik/moderasyon reddiyle sonuçlandı.
+  Görsel oluşmadı. Reddin hangi fotoğraf/prompt ayrıntısından kaynaklandığı
+  bilinmiyor; kullanıcı fotoğrafında belirli bir ihlal olduğu iddia edilmemeli.
+- Reddedilen isteği başka model/servis üzerinden aşma denemesi yapılmadı.
+- Tanı denemeleri DB'ye başarılı avatar yazmadı ve STYLIM kredi kayıtlarını
+  değiştirmedi. OpenAI tarafında gerçek fatura tüketimi ayrıca doğrulanmadı.
+- Kodda gpt-image-1.5 için 1 Aralık 2026 sonrası kullanımı durduran kontrol var.
+  Yeni çalışmada model yaşam döngüsü güncel resmi belgelerden doğrulanmalı.
+
+5. SON EKLENEN: BAĞIMSIZ KIYAFET DENEME ARACI
+
+Gerçekçi sonuç kalitesini değerlendirmek için FASHN tryon-max adaptörü eklendi.
+Bu, uygulamanın mevcut sağlayıcısının yerine bağlanmış bir özellik değildir.
+
+Dosyalar:
+apps/api/src/tryon-evaluation/fashn-client.ts
+apps/api/src/tryon-evaluation/images.ts
+apps/api/src/tryon-evaluation/run.ts
+apps/api/src/tryon-evaluation/report.ts
+apps/api/src/tryon-evaluation-cli.ts
+apps/api/test/tryon-evaluation.test.ts
+
+Yapabildikleri:
+- Varsayılan olarak yalnız yerel dosya kontrolü; ağ isteği ve ücret yok.
+- EXIF/GPS temizleme, yön düzeltme ve boyut kontrolü.
+- Açıkça etkinleştirilen canlı modda tek çıktı için tek POST isteği.
+- İşlem kabul edilmişse kayıtlı ID ile yalnız GET sorgusu üzerinden devam.
+- Otomatik ücretli tekrar yok; güvenlik reddinde durur.
+- Kişi, kıyafet ve sonucu yan yana gösteren internetsiz HTML raporu.
+- Yüz, baskı, kesim, poz ve kıyafet sınırlarını insanın değerlendirmesi.
+- Özel kayıtlar apps/api/.data/tryon-evaluations altında tutulur.
+
+24 Ekim'de bu ortamda FASHN_API_KEY yoktu. FASHN canlı çağrısı yapılmadı.
+Ayrı servis erişimi ve bu servise aktarımına izin verilmiş yeni uygun referanslar
+bekleniyor. Kullanıcı FASHN erişimi/ödemesi için henüz seçim bildirmedi.
+OpenAI bakiyesi FASHN'da geçmez. O tarihte belgelenen seçili ayar:
+tryon-max / balanced / 1k / tek çıktı; tahmin 2 FASHN kredisi, USD değildir.
+Fiyat ve sözleşme canlı denemeden önce yeniden doğrulanmalı.
+
+ÖNEMLİ MİMARİ FARK:
+FASHN denemesi tam fotoğraf üretir. Bu çıktı bağımsız şeffaf kıyafet katmanı
+değildir. Tam fotoğrafı doğrudan dolaba hazır katman diye koymak, yüzün sabit
+kalması ve ücretsiz anlık kombin hedefini karşılamaz. Bu karar henüz verilmedi.
+
+6. SONRAKİ İŞLER — ÖNCELİK SIRASI
+
+A. Önce tek gerçek görsel kalite kanıtı:
+   - Kullanıcıyla bağımsız servis denemesinin erişimini ve maliyetini netleştir.
+   - Yeni, kullanım hakkı ve gönderim izni olan uygun kişi + ürün referansı seç.
+   - Daha önce güvenlik nedeniyle reddedilmiş isteği yeniden yönlendirme.
+   - Tek kontrollü denemede yüz/kimlik, tişört baskısı/yazısı, renk, kesim,
+     kumaş, eller ve duruşu kaynaklarla karşılaştır.
+   - Sadece HTTP 200 veya PNG oluşmasına bakarak başarılı deme.
+
+B. Sonuç iyiyse ürün mimarisini kararlaştır:
+   - Sabit avatar + tekrar kullanılabilir kıyafet maskesi/katmanı mümkün mü?
+   - Örtüşme, uzun kollar, eller ve farklı kesimler nasıl korunacak?
+   - Alternatif: kullanıcının onayıyla ayrı ücretli tam-fotoğraf deneme özelliği.
+   - Tam-fotoğraf yaklaşımına sessizce geçip her kaydırmada AI çağırma.
+
+C. Ardından ürün kabulü:
+   - Gerçek cihazlarda fotoğraf seçme, oturum, önbellek ve paylaşım.
+   - Farklı kişi/poz/kıyafet türlerinde kalite ve büyük dolap performansı.
+   - Güncel bağımlılık güvenlik taraması, dağıtım, yedek kurtarma testi.
+   - İmzalı mobil paketler, mağaza/hosting ve işletim hazırlığı.
+   - Gerçek ödeme ve sosyal özellikler ilk MVP kapsamında tamamlanmadı.
+
+7. SON DOĞRULAMA KANITLARI
+
+24 Ekim 2026:
+- npm run test:unit: 48 dosyada 590 test geçti.
+- Yeni try-on denemesi için 27 kontrollü test.
+- Typecheck, lint ve API derlemesi geçti.
+- Yerel deneme CLI'ı geometrik fixture dosyalarıyla, ağ isteği olmadan çalıştı.
+- Örnek HTML raporu yalnız arayüz/fixture çıktısı; gerçek AI sonucu değil.
+- Kaynak ZIP'i doğrulandı: o aşamada 201 dosya, 16 PNG, yaklaşık 16.4 MiB.
+
+Bu rapor için 1 Kasım'da tüm testler yeniden çalıştırılmadı.
+PostgreSQL/Redis entegrasyon testlerinin son kayıtlı başarılı koşusu 21 Ekim.
+Yeni try-on kodu mobil arayüze bağlı değil; canlı servis ve görsel kalite testi yok.
+
+8. RESETTEN ÖNCE MUTLAKA YEDEKLE
+
+A) Bu TXT + STYLIM-source.zip:
+   Kod ve devam bilgileri. Kaynak ZIP'i kişisel verileri veya anahtarları içermez.
+
+B) ÖZEL VERİLER — ayrı ve güvenli sakla:
+   /Users/salimsevindik/Documents/Codex/2026-09-27/az-x20/outputs/stylim/apps/api/.data
+   Hesaplar, kayıtlı görseller, işler ve varsa deney kayıtları buradadır.
+   1 Kasım'da bu klasörün mevcut olduğu doğrulandı.
+
+C) SUNUCU AYARLARI — ayrı ve güvenli sakla:
+   /Users/salimsevindik/Documents/Codex/2026-09-27/az-x20/outputs/stylim/apps/api/.env
+   1 Kasım'da mevcut olduğu doğrulandı. API anahtarları içerebilir.
+   Bu TXT ve kaynak ZIP'ine anahtar değerleri yazılmadı/kopyalanmadı.
+   .env dosyasını Claude'a, GitHub'a veya herkese açık alana yükleme.
+   Kök .env ve apps/mobile/.env bu kontrol sırasında mevcut değildi.
+   Shell veya başka yerde tuttuğun ayarlar varsa onları ayrıca sakla.
+
+D) Ürün tarifi ve çalışma dosyaları:
+   STYLIM.docx'in bulunabilen kopyası; work/stylim-brief.txt ve ihtiyaç duyduğun
+   çalışma çıktıları. work klasörü özel görüntüler içerebilir, herkese paylaşma.
+
+Sunucu verilerini tutarlı kopyalamadan önce API'yi kapat ve hazırlama işi
+olmadığından emin ol. Resmi yerel yedekleme aracı da kullanılabilir:
+
+  npm run backup -- create --output /guvenli/yedekler/stylim-veri-2026-11-01
+  npm run backup -- verify --source /guvenli/yedekler/stylim-veri-2026-11-01
+
+Hedefin üst klasörü var olmalı; hedef adı yeni olmalı. Bu araç .env dosyasını
+ve try-on deneyleri gibi DB dışı kayıtları yedeklemez. Tüm .data klasörünü
+sunucu kapalıyken ayrıca korumak bunları da taşır. Yedek şifreli değildir.
+Kullanıcı/parola hash'leri ve özel fotoğraflar içerebilir.
+
+Bu görevde TXT ve paylaşılabilir kaynak ZIP'i hazırlandı. Özel .data/.env
+kopyası veya harici diske aktarım yapılmış sayılmamalı; bunları ayrıca taşı.
+Tarayıcının demo/localStorage verileri kaynak veya sunucu yedeğine dahil değildir.
+Demo içinde saklamak istediğin kayıtlar varsa profil JSON aktarımını da al;
+bu aktarımın görselleri içermediğini unutma.
+
+9. RESETTEN SONRA KURULUM
+
+1) Kaynak ZIP'ini aç; package.json bulunan stylim klasörünü VS Code'da aç.
+2) Node.js/npm kur. Projenin engines şartı Node >=22.13.0; gerekirse güncel
+   uyumlu sürümü doğrula. Statik önizleme alternatifi için Python 3 gerekir.
+3) Proje kökünde çalıştır:
+
+   npm ci
+
+   Bu komut bağımlılıkları, Prisma üretimini ve shared derlemesini hazırlar.
+4) Güvenli yedeğindeki apps/api/.env dosyasını yerine getir veya .env.example
+   üzerinden yerel ayarları kur. Anahtarları EXPO_PUBLIC_* değişkenine koyma.
+5) API'yi başlatmadan önce veri kurtarmasını yap. Doğrulanmış yedek için:
+
+   npm run backup -- restore --source /yedek/veri --output /yeni/stylim-veri
+
+   Yeni hedefin üst klasörü var olmalı, hedefin kendisi henüz bulunmamalı.
+   Sonra API ayarındaki DATA_DIR değerini kurtarılan klasörün mutlak yoluna
+   yönlendir. Doğrudan .data kopyası kullanacaksan mevcut veriyi ezme.
+   Kurtarma aracı oturumları geçersizleştirir; aynı şifreyle tekrar giriş gerekir.
+6) Kontroller:
+
+   npm run typecheck
+   npm run lint
+   npm run test:unit
+
+7) Geliştirme:
+
+   npm run dev
+
+   API genellikle http://127.0.0.1:4000, web http://127.0.0.1:8081.
+   Metro dosya izleme hatası verirse alternatif:
+
+   npm run build
+   npm run api
+
+   İkinci terminalde:
+   python3 scripts/serve-preview.py
+
+   Bu statik önizlemede değişiklikler için yeniden web export/derleme gerekir.
+8) Hesaba gir; dolap, avatar durumu ve kredi kayıtlarını kontrol et.
+   Kayıtları sıfırlama, seed/demo ile değiştirme veya sırf bağlantı testi için
+   ücretli fotoğraf üretimi başlatma.
+
+Bağımsız kalite denemesinin yardımı:
+  npm run tryon:evaluate -- --help
+
+Varsayılan ücretsiz yerel kontrol:
+  npm run tryon:evaluate -- --person /tam/yol/kisi.jpg --garment /tam/yol/tisort.jpg
+
+Canlı modu erişim, uygun referans ve maliyet netleşmeden etkinleştirme.
+
+10. SONRAKİ GELİŞTİRİCİ / CLAUDE / CODEX İÇİN OKUMA SIRASI
+
+- Bu TXT: güncel birleştirilmiş durum.
+- docs/PROGRESS.md: doğrulanmış işler ve ana görsel engel.
+- docs/TRYON-EVALUATION.md: bağımsız kalite deneyi ve kabul ölçütleri.
+- docs/CLAUDE-HANDOFF.md: tarihsel gelişim; sonraki tarihli notlar önceki
+  “henüz yapılmadı” ifadelerini güncelleyebilir.
+- docs/VERIFICATION.md: test ve canlı deneme kanıtları.
+- docs/BACKUP-RESTORE.md: veri taşıma.
+- docs/PREFLIGHT.md ve docs/FIRST-PHOTO-TRIAL.md: mevcut hazırlama akışı.
+- docs/DEPENDENCIES.md: bağımlılıklar; eski audit sayısını güncel sanma.
+
+Yeni geliştiriciye başlangıç mesajı:
+“STYLIM projesinde devam et. Önce bu TXT ve docs/PROGRESS.md ile
+TRYON-EVALUATION.md dosyalarını oku. Demo/altyapı mevcut ama kişisel gerçekçi
+kıyafet sonucu henüz kanıtlanmadı. Öncelik yeni yan özellik değil tek kişi ve
+tek tişört için görsel kalite kanıtı, ardından sabit avatar/katman kararı.
+Mevcut veriyi ve anahtarları koru; eski güvenlik reddini aşmaya çalışma.
+Canlı erişim/maliyet onayı yokken ücretli çağrı yapma. Test başarısını görsel
+başarı gibi sunma; yaptıklarını ve kalan engeli açıkça raporla.”
+
+SON NOT
+Bu rapor projenin bittiğini söylemez. Ana ürün hedefi açık; fakat kaynak kod,
+mevcut altyapı, testler, hata teşhisleri ve ayrı kalite denemesi korunursa
+resetten sonra aynı yerden devam edilebilir.

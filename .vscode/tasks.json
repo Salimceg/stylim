@@ -1,0 +1,77 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "STYLIM: Fotoğraf denemesi hazırlık kontrolü",
+      "type": "shell",
+      "command": "npm run preflight",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "detail": "Salt okunur yerel kontrol. Fotoğraf göndermez, AI işlemi başlatmaz. Eksik ayarda çıkış kodu 1 döner."
+    },
+    {
+      "label": "STYLIM: Başlat",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "STYLIM: Testler",
+      "type": "shell",
+      "command": "npm test",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "STYLIM: Kontroller",
+      "type": "shell",
+      "command": "npm run typecheck && npm run lint && npm test",
+      "problemMatcher": []
+    },
+    {
+      "label": "STYLIM: Kaynak ZIP oluştur",
+      "type": "shell",
+      "command": "npm run package:source",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "detail": "Kaynak dosyalarını doğrular; özel veri, ortam ayarı ve derleme çıktısı içermez. Doğrulama başarısızsa önceki ZIP korunur."
+    },
+    {
+      "label": "STYLIM: Web build",
+      "type": "shell",
+      "command": "npm run build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "STYLIM: iOS + Android bundle kontrolü",
+      "type": "shell",
+      "command": "npm exec --workspace @stylim/mobile -- expo export --platform ios --platform android --output-dir dist-native",
+      "options": { "cwd": "${workspaceFolder}", "env": { "EXPO_NO_DOTENV": "1" } },
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "JavaScript/Hermes bundle üretir; imzalı IPA/APK veya fiziksel cihaz testi değildir."
+    },
+    {
+      "label": "STYLIM: PostgreSQL + Redis canlı testler",
+      "type": "process",
+      "command": "node",
+      "args": ["scripts/test-infrastructure.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "VS Code ortamında TEST_DATABASE_URL ve TEST_REDIS_URL gerekir; eksikse açık hata verir. docs/CI.md."
+    },
+    {
+      "label": "STYLIM: Bağımlılık güvenlik denetimi",
+      "type": "shell",
+      "command": "npm run audit:dependencies",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

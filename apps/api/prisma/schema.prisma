@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum WardrobeCategory {
+  TOP
+  BOTTOM
+  SHOES
+  GLASSES
+}
+enum ProcessingStatus {
+  UPLOADING
+  QUEUED
+  PROCESSING
+  READY
+  FAILED
+}
+enum FeedbackType {
+  LIKE
+  DISLIKE
+  FAVORITE
+}
+model User {
+  id String @id
+  email String @unique
+  passwordHash String
+  name String
+  credits Int @default(100)
+  createdAt String
+  data Json
+  avatars Avatar[]
+  items WardrobeItem[]
+  outfits Outfit[]
+  jobs ProcessingJob[]
+  creditTransactions AiCreditTransaction[]
+  refreshTokens RefreshToken[]
+  lookbooks Lookbook[]
+  plans PlannedOutfit[]
+  trips Trip[]
+  wearLogs WearLog[]
+  wishlist WishlistItem[]
+  feedback OutfitFeedback[]
+  assets PrivateAsset[]
+}
+model Avatar {
+  id String @id
+  userId String @unique
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  assetUrl String
+  processingStatus ProcessingStatus
+  data Json
+}
+model WardrobeItem {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  name String
+  category WardrobeCategory
+  processingStatus ProcessingStatus
+  processedAsset String
+  assetFingerprint String?
+  data Json
+  packing PackingItem[]
+  @@index([userId,category,processingStatus])
+}
+model Outfit {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  name String
+  topId String?
+  bottomId String?
+  shoesId String?
+  glassesId String?
+  data Json
+  lookbooks LookbookOutfit[]
+  plans PlannedOutfit[]
+  trips TripOutfit[]
+  feedback OutfitFeedback[]
+  @@index([userId])
+}
+model ProcessingJob {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  targetId String
+  type String
+  status ProcessingStatus
+  attempts Int @default(0)
+  data Json
+  @@index([status])
+  @@index([userId])
+}
+model AiCreditTransaction {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  jobId String?
+  amount Int
+  reason String
+  createdAt String
+  data Json
+  @@index([userId])
+}
+model RefreshToken {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  familyId String
+  tokenHash String @unique
+  expiresAt String
+  revokedAt String?
+  data Json
+  @@index([userId])
+}
+model Lookbook {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  name String
+  description String
+  coverOutfitId String?
+  data Json
+  outfits LookbookOutfit[]
+  @@index([userId])
+}
+model LookbookOutfit {
+  lookbookId String
+  outfitId String
+  order Int
+  lookbook Lookbook @relation(fields:[lookbookId],references:[id],onDelete:Cascade)
+  outfit Outfit @relation(fields:[outfitId],references:[id],onDelete:Cascade)
+  @@id([lookbookId,outfitId])
+}
+model PlannedOutfit {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  outfitId String
+  outfit Outfit @relation(fields:[outfitId],references:[id],onDelete:Cascade)
+  date String
+  title String
+  data Json
+  @@index([userId,date])
+}
+model Trip {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  name String
+  destination String
+  startDate String
+  endDate String
+  data Json
+  outfits TripOutfit[]
+  packing PackingItem[]
+  @@index([userId])
+}
+model TripOutfit {
+  tripId String
+  outfitId String
+  date String
+  trip Trip @relation(fields:[tripId],references:[id],onDelete:Cascade)
+  outfit Outfit @relation(fields:[outfitId],references:[id],onDelete:Cascade)
+  @@id([tripId,outfitId,date])
+}
+model PackingItem {
+  tripId String
+  wardrobeItemId String
+  packed Boolean @default(false)
+  trip Trip @relation(fields:[tripId],references:[id],onDelete:Cascade)
+  wardrobeItem WardrobeItem @relation(fields:[wardrobeItemId],references:[id],onDelete:Cascade)
+  @@id([tripId,wardrobeItemId])
+}
+model WearLog {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  // Historical identifier; itemIds in data remain valid after the outfit is deleted.
+  outfitId String
+  wornAt String
+  data Json
+  @@index([userId,wornAt])
+}
+model WishlistItem {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  name String
+  category WardrobeCategory
+  processingStatus ProcessingStatus
+  processedAsset String
+  data Json
+  @@index([userId])
+}
+model OutfitFeedback {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  outfitId String
+  outfit Outfit @relation(fields:[outfitId],references:[id],onDelete:Cascade)
+  type FeedbackType
+  createdAt String
+  data Json
+  @@unique([userId,outfitId])
+}
+model PrivateAsset {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  key String @unique
+  mimeType String
+  data Json
+  @@index([userId])
+}
